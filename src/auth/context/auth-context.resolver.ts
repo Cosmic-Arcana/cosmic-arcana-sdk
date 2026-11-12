@@ -3,6 +3,7 @@ import { TransportContextResolver } from "../../common/transport-context.resolve
 import { JWTPayload } from "jose";
 import { ExecutionContext } from "@nestjs/common";
 import { PRINCIPAL } from "../constants";
+import type { Principal } from "./principal";
 
 @Injectable()
 export class AuthContextResolver {
@@ -12,10 +13,11 @@ export class AuthContextResolver {
 
   setPrincipal(ctx: ExecutionContext, claims: JWTPayload): void {
     const carrier = this.transportResolver.resolve(ctx);
-    carrier[PRINCIPAL] = claims;
+    const principal: Principal = { ...claims, user: claims.sub };
+    carrier[PRINCIPAL] = principal;
   }
 
-  getPrincipal(ctx: ExecutionContext): JWTPayload {
+  getPrincipal(ctx: ExecutionContext): Principal {
     const carrier = this.transportResolver.resolve(ctx);
     const principal = carrier[PRINCIPAL];
 
@@ -23,6 +25,6 @@ export class AuthContextResolver {
       throw new Error('Principal not found. AuthGuard was not applied.');
     }
 
-    return principal as JWTPayload;
+    return principal as Principal;
   }
 }

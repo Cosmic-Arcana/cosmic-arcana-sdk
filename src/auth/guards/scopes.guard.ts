@@ -8,7 +8,6 @@ import { Reflector } from '@nestjs/core';
 import { ScopesDecorator } from '../decorators/scopes.decorator';
 import { AuthContextResolver } from '../context/auth-context.resolver';
 
-
 @Injectable()
 export class ScopesGuard implements CanActivate {
     constructor(

@@ -17,6 +17,10 @@ export const SpreadScope = {
   READ: 'spreads:read',
 } as const;
 
+export const AccountScope = {
+  DELETE: 'account:delete',
+} as const;
+
 export const HistoryScope = {
   READ: 'history:read',
 } as const;
@@ -26,6 +30,7 @@ type ValuesOf<T> = T[keyof T];
 export type Scope =
   | ValuesOf<typeof OidcScope>
   | ValuesOf<typeof AgentScope>
+  | ValuesOf<typeof AccountScope>
   | ValuesOf<typeof SpreadScope>
   | ValuesOf<typeof HistoryScope>;
 
