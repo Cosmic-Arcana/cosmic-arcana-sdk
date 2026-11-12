@@ -60,8 +60,10 @@
     }
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
     "@nestjs/common": "^12.4.2",
     "@nestjs/core": "^12.4.2",
+    "@nestjs/microservices": "^12.4.2",
     "jose": "^6.2.16"
   }
 }

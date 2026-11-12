@@ -5,33 +5,30 @@ import {
     Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { Observable } from 'rxjs';
-import { ScopesDecorator } from './scopes.decorator';
+import { ScopesDecorator } from '../decorators/scopes.decorator';
+import { AuthContextResolver } from '../context/auth-context.resolver';
+
 
 @Injectable()
 export class ScopesGuard implements CanActivate {
     constructor(
-        private readonly reflector: Reflector
-    ){
+        private readonly reflector: Reflector,
+        private readonly authContextResolver: AuthContextResolver
+    ){}
 
-    }
-
-    canActivate(context: ExecutionContext): boolean {
+    canActivate(ctx: ExecutionContext): boolean {
         const requiredScopes = this.reflector.getAllAndOverride(
             ScopesDecorator,
             [
-                context.getHandler(),
-                context.getClass()
+                ctx.getHandler(),
+                ctx.getClass()
             ]
         )
 
         if (!requiredScopes?.length) {
             return true;
         }
-
-        const request = context.switchToHttp().getRequest();
-        const user = request.user;
-
+        const user = this.authContextResolver.getPrincipal(ctx);
         if (!user) {
             throw new ForbiddenException();
         }
@@ -39,15 +36,12 @@ export class ScopesGuard implements CanActivate {
         const grantScopes = new Set<string>(
             typeof user.scope == 'string' ? user.scope.split(' ').filter(Boolean) : []
         );
-
         const hasAllRequiredScopes = requiredScopes.every(scope => grantScopes.has(scope));
-
         if (!hasAllRequiredScopes) {
             throw new ForbiddenException(
                 'Insufficient permissions',
             );
         }
-
         return true;
     }
 }

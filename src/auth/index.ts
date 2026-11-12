@@ -1,3 +1,3 @@
-export * from './auth-guard';
+export * from './guards/auth-guard';
 export * from './auth-config';
-export * from './auth-decorator';
+export * from './decorators/auth-decorator';
