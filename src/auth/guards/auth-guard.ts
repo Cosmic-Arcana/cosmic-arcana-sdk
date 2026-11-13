@@ -4,30 +4,30 @@ import {
     UnauthorizedException,
     ExecutionContext
 } from "@nestjs/common";
-import { JwtVerifier } from "../jwt-verifier";
+import { AccessTokenVerifier } from "../tokens/access-token/access-token.verifier";
 import { AuthContextResolver } from "../context/auth-context.resolver";
 import { TransportContextResolver } from "../../common/transport-context.resolver";
 
 @Injectable()
 export class AuthGuard implements CanActivate {
     constructor(
-        private readonly jwtVerifier: JwtVerifier,
+        private readonly accessTokenVerifier: AccessTokenVerifier,
         private readonly authContextResolver: AuthContextResolver,
         private readonly transportResolver: TransportContextResolver
-    ) {}
+    ) { }
 
     async canActivate(ctx: ExecutionContext): Promise<boolean> {
         try {
             const token = this.resolveToken(ctx);
-            const claims = await this.jwtVerifier.verify(token);
+            const claims = await this.accessTokenVerifier.verify(token);
             this.authContextResolver.setPrincipal(ctx, claims);
             return true
         } catch {
-           throw new UnauthorizedException(); 
+            throw new UnauthorizedException();
         }
     }
 
-    resolveToken (ctx: ExecutionContext): string {
+    resolveToken(ctx: ExecutionContext): string {
         const source = this.transportResolver.resolve(ctx);
         const authorization = source.headers?.authorization;
         if (typeof authorization !== 'string') {

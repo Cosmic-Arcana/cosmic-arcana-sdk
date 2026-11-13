@@ -30,8 +30,11 @@
     "test": "jest"
   },
   "devDependencies": {
+    "@nestjs/common": "^12.4.2",
+    "@nestjs/core": "^12.4.2",
+    "@nestjs/microservices": "^12.4.2",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^24.19.2",
     "jest": "^30.0.0",
     "prettier": "^3.4.2",
     "ts-jest": "^29.2.5",
@@ -52,6 +55,9 @@
     "testEnvironment": "node"
   },
   "peerDependencies": {
+    "@nestjs/common": "^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^11.0.0 || ^12.0.0",
+    "@nestjs/microservices": "^11.0.0 || ^12.0.0",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
@@ -61,9 +67,6 @@
   },
   "dependencies": {
     "@grpc/grpc-js": "^1.14.7",
-    "@nestjs/common": "^12.4.2",
-    "@nestjs/core": "^12.4.2",
-    "@nestjs/microservices": "^12.4.2",
     "jose": "^6.2.16"
   }
 }
