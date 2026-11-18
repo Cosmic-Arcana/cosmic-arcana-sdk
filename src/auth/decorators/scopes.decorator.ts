@@ -1,3 +1,3 @@
 import { Reflector } from "@nestjs/core";
 
-export const ScopesDecorator = Reflector.createDecorator<string[]>();
+export const RequireScopes = Reflector.createDecorator<string[]>();

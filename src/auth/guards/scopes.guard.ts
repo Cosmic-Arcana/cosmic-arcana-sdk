@@ -5,7 +5,7 @@ import {
     Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { ScopesDecorator } from '../decorators/scopes.decorator';
+import { RequireScopes } from '../decorators/scopes.decorator';
 import { AuthContextResolver } from '../context/auth-context.resolver';
 
 @Injectable()
@@ -17,7 +17,7 @@ export class ScopesGuard implements CanActivate {
 
     canActivate(ctx: ExecutionContext): boolean {
         const requiredScopes = this.reflector.getAllAndOverride(
-            ScopesDecorator,
+            RequireScopes,
             [
                 ctx.getHandler(),
                 ctx.getClass()
