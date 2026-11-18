@@ -15,6 +15,7 @@ export const AgentScope = {
 export const SpreadScope = {
   CREATE: 'spreads:create',
   READ: 'spreads:read',
+  DELETE: 'spreads:delete',
 } as const;
 
 export const AccountScope = {
@@ -23,6 +24,7 @@ export const AccountScope = {
 
 export const HistoryScope = {
   READ: 'history:read',
+  DELETE: 'history:delete',
 } as const;
 
 type ValuesOf<T> = T[keyof T];
