@@ -1,4 +1,4 @@
-import { parseReadingSummaryV1 } from '../contracts/mcp';
+import { parseReadingSummaryV1 } from '@cosmic-arcana/contracts';
 import { previousReadingsInputSchema, readingSummarySchema } from './index';
 
 describe('mcp schemas', () => {
