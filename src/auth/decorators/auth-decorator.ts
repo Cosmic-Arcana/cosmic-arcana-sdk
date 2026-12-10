@@ -16,3 +16,12 @@ const readPrincipal = (ctx: ExecutionContext): Principal => {
 export const CurrentUser = createParamDecorator(
   (_: unknown, ctx: ExecutionContext): string => readPrincipal(ctx).user as string,
 );
+
+export const CurrentAccessToken = createParamDecorator(
+  (_: unknown, ctx: ExecutionContext): string => {
+    const authorization = transportResolver.authorization(ctx);
+    const token = authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
+    if (!token) throw new Error('Access token not found. AuthGuard was not applied.');
+    return token;
+  },
+);
