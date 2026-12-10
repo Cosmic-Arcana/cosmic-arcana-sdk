@@ -7,11 +7,16 @@
     "sourceMap": true,
     "strict": true,
     "isolatedModules": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "rootDir": "src",
-    "outDir": "dist"
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] },
+    "outDir": "dist",
+    "types": ["node"]
   },
   "include": ["src"]
 }

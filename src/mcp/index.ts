@@ -9,7 +9,7 @@ import {
   type PreviousReadingsOutputV1,
   type ReadingCardV1,
   type ReadingSummaryV1,
-} from '../contracts/mcp';
+} from '@cosmic-arcana/contracts';
 
 export const readingCardSchema = z.object({
   name: z.string(),
