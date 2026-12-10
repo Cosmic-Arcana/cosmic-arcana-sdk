@@ -1,6 +1,6 @@
 import { calculateJwkThumbprint, SignJWT, type JWK } from 'jose';
 import { randomUUID, type KeyObject } from 'node:crypto';
-import type { DelegableScope } from '../../../contracts/scopes';
+import type { DelegableScope } from '@cosmic-arcana/contracts';
 
 export interface OboSigningKey {
   privateKey: KeyObject;
