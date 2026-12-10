@@ -7,10 +7,6 @@
     "type": "git",
     "url": "git+https://github.com/Cosmic-Arcana/cosmic-arcana-sdk.git"
   },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -60,12 +56,17 @@
       "ts"
     ],
     "rootDir": "src",
-    "moduleNameMapper": { "^@/(.*)$": "<rootDir>/$1" },
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/$1"
+    },
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
     },
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "setupFiles": [
+      "reflect-metadata"
+    ]
   },
   "peerDependencies": {
     "@nestjs/common": "^12.0.0",
@@ -79,7 +80,7 @@
     }
   },
   "dependencies": {
-    "@cosmic-arcana/contracts": "^0.1.0",
+    "@cosmic-arcana/contracts": "github:Cosmic-Arcana/cosmic-arcana-contracts#semver:^0.1.1",
     "@grpc/grpc-js": "^1.14.7",
     "jose": "^6.2.16"
   }
