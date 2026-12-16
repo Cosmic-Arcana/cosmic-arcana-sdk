@@ -1,9 +1,9 @@
 import { Injectable } from "@nestjs/common";
-import { TransportContextResolver } from "../../common/transport-context.resolver";
+import { TransportContextResolver } from "../../common/transport-context.resolver.js";
 import { JWTPayload } from "jose";
 import { ExecutionContext } from "@nestjs/common";
-import { PRINCIPAL } from "../constants";
-import type { Principal } from "./principal";
+import { PRINCIPAL } from "../constants.js";
+import type { Principal } from "./principal.js";
 
 @Injectable()
 export class AuthContextResolver {

@@ -1,10 +1,10 @@
 import { DynamicModule, Module } from '@nestjs/common';
-import { TransportContextResolver } from '../common/transport-context.resolver';
-import { AUTH_CONFIG, type AuthConfig } from './auth-config';
-import { AuthContextResolver } from './context/auth-context.resolver';
-import { AuthGuard } from './guards/auth-guard';
-import { ScopesGuard } from './guards/scopes.guard';
-import { AccessTokenVerifier } from './tokens/access-token/access-token.verifier';
+import { TransportContextResolver } from '../common/transport-context.resolver.js';
+import { AUTH_CONFIG, type AuthConfig } from './auth-config.js';
+import { AuthContextResolver } from './context/auth-context.resolver.js';
+import { AuthGuard } from './guards/auth-guard.js';
+import { ScopesGuard } from './guards/scopes.guard.js';
+import { AccessTokenVerifier } from './tokens/access-token/access-token.verifier.js';
 
 @Module({})
 export class AuthModule {

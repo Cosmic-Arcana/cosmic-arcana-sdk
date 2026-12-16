@@ -1,6 +1,6 @@
 import { SignJWT } from 'jose';
 import { createHash, randomUUID } from 'node:crypto';
-import type { DpopKey } from './dpop-key.generator';
+import type { DpopKey } from './dpop-key.generator.js';
 
 export async function signDpopProof(
   key: DpopKey,

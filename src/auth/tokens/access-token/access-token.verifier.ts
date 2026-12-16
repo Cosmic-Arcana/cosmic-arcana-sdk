@@ -1,6 +1,6 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { createRemoteJWKSet, jwtVerify, type JWTPayload, type JWTVerifyGetKey } from 'jose';
-import { AUTH_CONFIG, type AuthConfig } from '../../auth-config';
+import { AUTH_CONFIG, type AuthConfig } from '../../auth-config.js';
 
 interface DiscoveryDocument {
   issuer: string;
