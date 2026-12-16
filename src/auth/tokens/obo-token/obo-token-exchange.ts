@@ -1,6 +1,8 @@
 export const OBO_TOKEN_EXCHANGE_GRANT = 'urn:ietf:params:oauth:grant-type:token-exchange' as const;
 export const OBO_SUBJECT_TOKEN_TYPE = 'urn:ietf:params:oauth:token-type:access_token' as const;
+export const OBO_ACTOR_TOKEN_TYPE = 'urn:ietf:params:oauth:token-type:access_token' as const;
 export const REFRESH_TOKEN_GRANT = 'refresh_token' as const;
+export const CLIENT_CREDENTIALS_GRANT = 'client_credentials' as const;
 
 export const IDENTITY_HTTP_ENDPOINTS = {
   register: '/account/register',
@@ -58,11 +60,28 @@ export const refreshUserAccessToken = async (
 export interface OboTokenExchangeRequest {
   grant_type: typeof OBO_TOKEN_EXCHANGE_GRANT;
   subject_token_type: typeof OBO_SUBJECT_TOKEN_TYPE;
-  client_id: string;
-  client_secret: string;
   subject_token: string;
+  /** RFC 8693 actor: the agent's own access token from `requestAgentToken`. */
+  actor_token?: string;
+  actor_token_type?: typeof OBO_ACTOR_TOKEN_TYPE;
+  /** @deprecated Send `actor_token` instead; kept so an older caller keeps working until it moves. */
+  client_id?: string;
+  /** @deprecated Send `actor_token` instead. */
+  client_secret?: string;
   audience: string;
   scope: string;
+}
+
+export interface AgentTokenRequest {
+  grant_type: typeof CLIENT_CREDENTIALS_GRANT;
+  client_id: string;
+  client_secret: string;
+}
+
+export interface AgentTokenResponse {
+  access_token: string;
+  token_type: 'Bearer';
+  expires_in: number;
 }
 
 export interface OboTokenExchangeResponse {
@@ -77,6 +96,42 @@ export interface OboExchangeOptions {
   maxAttempts?: number;
   headers?: Record<string, string>;
 }
+
+export const requestAgentToken = async (
+  tokenEndpoint: string,
+  credentials: { clientId: string; clientSecret: string },
+  options: OboExchangeOptions = {},
+): Promise<AgentTokenResponse> => {
+  const request: AgentTokenRequest = {
+    grant_type: CLIENT_CREDENTIALS_GRANT,
+    client_id: credentials.clientId,
+    client_secret: credentials.clientSecret,
+  };
+  const response = await fetch(tokenEndpoint, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      accept: 'application/json',
+      ...options.headers,
+    },
+    body: JSON.stringify(request),
+    signal: AbortSignal.timeout(options.timeoutMs ?? 5_000),
+  });
+  if (!response.ok) {
+    throw new Error(`Agent token request failed with status ${response.status}`);
+  }
+  const payload: unknown = await response.json();
+  if (
+    typeof payload !== 'object' ||
+    payload === null ||
+    typeof (payload as Record<string, unknown>).access_token !== 'string' ||
+    (payload as Record<string, unknown>).token_type !== 'Bearer' ||
+    typeof (payload as Record<string, unknown>).expires_in !== 'number'
+  ) {
+    throw new TypeError('Identity returned an invalid agent token response');
+  }
+  return payload as AgentTokenResponse;
+};
 
 export const exchangeOboToken = async (
   tokenEndpoint: string,
