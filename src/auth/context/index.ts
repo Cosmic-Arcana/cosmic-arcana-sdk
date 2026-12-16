@@ -1,2 +1,2 @@
-export * from './auth-context.resolver';
-export * from './principal';
+export * from './auth-context.resolver.js';
+export * from './principal.js';

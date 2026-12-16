@@ -1,11 +1,11 @@
 import { Injectable, CanActivate, UnauthorizedException, ExecutionContext } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
 import { Reflector } from '@nestjs/core';
-import { AccessTokenVerifier } from '../tokens/access-token/access-token.verifier';
-import { AuthContextResolver } from '../context/auth-context.resolver';
-import { TransportContextResolver } from '../../common/transport-context.resolver';
-import { IS_PUBLIC } from '../decorators/public-decorator';
-import { rpcErrorForContext } from '../../common/rpc-context';
+import { AccessTokenVerifier } from '../tokens/access-token/access-token.verifier.js';
+import { AuthContextResolver } from '../context/auth-context.resolver.js';
+import { TransportContextResolver } from '../../common/transport-context.resolver.js';
+import { IS_PUBLIC } from '../decorators/public-decorator.js';
+import { rpcErrorForContext } from '../../common/rpc-context.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {

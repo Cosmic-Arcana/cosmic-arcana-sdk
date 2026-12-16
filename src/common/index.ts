@@ -1,3 +1,3 @@
-export * from './authenticated-rpc-envelope';
-export * from './transport-context.resolver';
-export * from './rpc-context';
+export * from './authenticated-rpc-envelope.js';
+export * from './transport-context.resolver.js';
+export * from './rpc-context.js';

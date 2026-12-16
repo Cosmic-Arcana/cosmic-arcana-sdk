@@ -1,2 +1,2 @@
-export * from './obo-token-exchange';
-export * from './obo-token.signer';
+export * from './obo-token-exchange.js';
+export * from './obo-token.signer.js';

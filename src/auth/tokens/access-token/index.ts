@@ -1,1 +1,1 @@
-export * from './access-token.verifier';
+export * from './access-token.verifier.js';

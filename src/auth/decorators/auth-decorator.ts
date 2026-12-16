@@ -1,7 +1,7 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { TransportContextResolver } from '../../common/transport-context.resolver';
-import { PRINCIPAL } from '../constants';
-import type { Principal } from '../context/principal';
+import { TransportContextResolver } from '../../common/transport-context.resolver.js';
+import { PRINCIPAL } from '../constants.js';
+import type { Principal } from '../context/principal.js';
 
 const transportResolver = new TransportContextResolver();
 
