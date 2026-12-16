@@ -1,3 +1,3 @@
-export * from './auth-guard';
-export * from './auth-guards.provider';
-export * from './scopes.guard';
+export * from './auth-guard.js';
+export * from './auth-guards.provider.js';
+export * from './scopes.guard.js';

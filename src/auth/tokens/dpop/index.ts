@@ -1,2 +1,2 @@
-export * from './dpop-key.generator';
-export * from './dpop-proof.signer';
+export * from './dpop-key.generator.js';
+export * from './dpop-proof.signer.js';

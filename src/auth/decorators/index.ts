@@ -1,3 +1,3 @@
-export * from './auth-decorator';
-export * from './scopes.decorator';
-export * from './public-decorator';
+export * from './auth-decorator.js';
+export * from './scopes.decorator.js';
+export * from './public-decorator.js';

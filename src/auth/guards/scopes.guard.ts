@@ -1,9 +1,9 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { RequireScopes } from '../decorators/scopes.decorator';
-import { AuthContextResolver } from '../context/auth-context.resolver';
+import { RequireScopes } from '../decorators/scopes.decorator.js';
+import { AuthContextResolver } from '../context/auth-context.resolver.js';
 import { RpcException } from '@nestjs/microservices';
-import { rpcErrorForContext } from '../../common/rpc-context';
+import { rpcErrorForContext } from '../../common/rpc-context.js';
 
 @Injectable()
 export class ScopesGuard implements CanActivate {
